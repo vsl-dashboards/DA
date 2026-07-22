@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jay Briah &amp; Lisa O'Brien — Store Sales July to June</title>
+<style>
+  :root{
+    --paper:#F4F5F2;--panel:#FFFFFF;--ink:#161E28;--ink2:#56616F;--ink3:#8A94A1;
+    --navy:#1E3A5F;--navy2:#2C567F;--line:#25507E;--area:rgba(37,80,126,.10);
+    --hair:#E2E5E9;--hair2:#EEF0F2;--band:#F7F8F6;
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 26px 90px;}
+  .masthead{padding:38px 0 20px;border-bottom:2px solid var(--ink);}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);font-weight:600;}
+  .masthead h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.02;margin:.28em 0 .18em;letter-spacing:-.01em;}
+  .masthead .sub{color:var(--ink2);font-size:14.5px;max-width:70ch;margin:0;}
+  nav.tabs{display:flex;align-items:center;gap:4px;margin:22px 0;flex-wrap:wrap;}
+  nav.tabs .rep{appearance:none;border:1px solid var(--hair);background:var(--panel);font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink2);padding:9px 18px;cursor:pointer;border-radius:2px;}
+  nav.tabs .rep:hover{border-color:var(--navy2);color:var(--ink);}
+  nav.tabs .rep.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .grow{flex:1 1 auto;}
+  .vtoggle{display:inline-flex;border:1px solid var(--hair);border-radius:2px;overflow:hidden;}
+  .vtoggle button{appearance:none;border:0;background:var(--panel);font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--ink2);padding:8px 14px;cursor:pointer;}
+  .vtoggle button.on{background:var(--ink);color:#fff;}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);margin-bottom:26px;}
+  .kpi{background:var(--panel);padding:16px 18px;}
+  .kpi .k-lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);}
+  .kpi .k-val{font-family:var(--mono);font-size:27px;font-weight:600;margin-top:5px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+  .kpi .k-sub{font-size:12.5px;color:var(--ink2);margin-top:2px;}
+  .panel{background:var(--panel);border:1px solid var(--hair);border-radius:2px;}
+  .panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--hair2);}
+  .panel-h .t{font-family:var(--serif);font-size:18px;font-weight:600;}
+  .panel-h .m{font-family:var(--mono);font-size:12px;color:var(--ink2);}
+  .overview{margin-bottom:26px;} .overview .chartpad{padding:12px 12px 4px;}
+  .browser{display:grid;grid-template-columns:360px 1fr;gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:2px;overflow:hidden;}
+  .storelist{background:var(--panel);display:flex;flex-direction:column;min-height:580px;}
+  .controls{padding:12px;border-bottom:1px solid var(--hair2);display:flex;flex-direction:column;gap:9px;}
+  .controls input{width:100%;font-family:var(--sans);font-size:13.5px;padding:8px 10px;border:1px solid var(--hair);border-radius:2px;background:var(--paper);color:var(--ink);}
+  .controls input:focus{outline:2px solid var(--navy2);outline-offset:-1px;}
+  .sortrow{display:flex;gap:4px;flex-wrap:wrap;}
+  .sortrow button{appearance:none;border:1px solid var(--hair);background:var(--panel);font-family:var(--mono);font-size:10.5px;color:var(--ink2);padding:5px 9px;cursor:pointer;border-radius:2px;text-transform:uppercase;}
+  .sortrow button.on{background:var(--band);border-color:var(--navy2);color:var(--navy);font-weight:700;}
+  .folabel{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:2px 0 -3px;}
+  .focusbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px;padding:11px 14px;background:var(--panel);border:1px solid var(--hair);border-radius:2px;}
+  .folabel2{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);font-weight:600;}
+  .focusrow{display:flex;gap:4px;flex-wrap:wrap;}
+  .focusrow button{appearance:none;border:1px solid var(--hair);background:var(--panel);font-family:var(--mono);font-size:10px;color:var(--ink2);padding:5px 8px;cursor:pointer;border-radius:2px;text-transform:uppercase;}
+  .focusrow button.on{background:rgba(178,58,46,.10);border-color:#B23A2E;color:#B23A2E;font-weight:700;}
+  .fotag{font-family:var(--mono);font-size:10px;color:#B23A2E;font-weight:600;}
+  .ul{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;max-height:680px;}
+  .row{display:grid;grid-template-columns:1fr 76px;gap:8px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--hair2);cursor:pointer;}
+  .row:hover{background:var(--band);} .row.on{background:#EAF0F7;box-shadow:inset 3px 0 0 var(--navy);}
+  .row .nm{font-size:13px;font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .row .meta{font-family:var(--mono);font-size:10.5px;margin-top:2px;color:var(--ink3);}
+  .row .rt{text-align:right;} .row .rt .tot{font-family:var(--mono);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;}
+  .row .spk{margin-top:3px;}
+  .detail{background:var(--panel);padding:20px 22px;}
+  .detail h2{font-family:var(--serif);font-size:24px;font-weight:600;margin:0;line-height:1.1;}
+  .d-pc{font-family:var(--mono);font-size:12px;color:var(--ink2);margin-top:3px;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);margin:16px 0 6px;}
+  .stat{background:var(--panel);padding:11px 13px;}
+  .stat .s-l{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);}
+  .stat .s-v{font-family:var(--mono);font-size:17px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums;}
+  table.mt{width:100%;border-collapse:collapse;margin-top:14px;font-family:var(--mono);font-size:12px;}
+  table.mt th{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);font-weight:600;text-align:right;padding:5px 8px;border-bottom:1px solid var(--hair);}
+  table.mt th:first-child{text-align:left;}
+  table.mt td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--hair2);font-variant-numeric:tabular-nums;}
+  table.mt td:first-child{text-align:left;color:var(--ink2);} table.mt td.z{color:var(--ink3);}
+  .gwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);}
+  .cell{background:var(--panel);padding:10px 12px 8px;cursor:pointer;} .cell:hover{background:var(--band);}
+  .cell .c-nm{font-size:12px;font-weight:600;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .cell .c-mt{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ink3);margin-top:1px;}
+  svg text{font-family:var(--mono);} .axlbl,.axnum{fill:var(--ink3);font-size:9.5px;}
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--hair);font-size:12px;color:var(--ink2);}
+  footer .fh{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;}
+  footer ul{margin:0;padding-left:18px;} footer li{margin:3px 0;} footer b{color:var(--ink);font-weight:600;}
+  .ovpair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}
+  [hidden]{display:none!important;}
+  @media (max-width:900px){.kpis,.stats{grid-template-columns:1fr 1fr;}.browser{grid-template-columns:1fr;}.masthead h1{font-size:32px;}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow">Jay Briah &amp; Lisa O'Brien · VSL · INTERNAL — DO NOT DISCLOSE</div>
+    <h1>Store Sales — July 2025 to June 2026</h1>
+    <p class="sub">Regular VSL customers — each ordering in most months before the reps left — whose sales fell to well below their normal level after the departure window (March–June 2026). INTERNAL COPY — shows customer names and full postcodes; not for disclosure.</p>
+  </header>
+  <nav class="tabs">
+    <button class="rep on" data-rep="Overview">Overview</button>
+    <button class="rep" data-rep="Jay">Jay Briah</button>
+    <button class="rep" data-rep="Lisa">Lisa O'Brien</button>
+    <span class="grow"></span>
+    <div class="vtoggle" id="vtoggle"><button data-view="browser" class="on">Store detail</button><button data-view="grid">All stores</button></div>
+  </nav>
+  <section id="overviewView" hidden></section>
+  <section class="kpis" id="kpis"></section>
+  <section class="overview" id="repTrend"><div class="panel">
+    <div class="panel-h"><span class="t">Total monthly sales</span><span class="m" id="ovMeta"></span></div>
+    <div class="chartpad"><div id="repchart"></div></div>
+  </div></section>
+  <section class="focusbar" id="focusbarSec">
+    <span class="folabel2">Sales fell away in:</span>
+    <div class="focusrow" id="focusrow">
+      <button data-fo="all" class="on">All</button>
+      <button data-fo="8">Mar</button>
+      <button data-fo="9">Apr</button>
+      <button data-fo="10">May</button>
+      <button data-fo="11">Jun</button>
+    </div>
+  </section>
+  <section class="browser" id="browserView">
+    <aside class="storelist">
+      <div class="controls">
+        <input id="search" type="text" placeholder="Search store or postcode…" autocomplete="off">
+        <div class="sortrow" id="sortrow">
+          <button data-sort="total" class="on">Largest</button>
+          <button data-sort="name">A–Z</button>
+        </div>
+      </div>
+      <ul class="ul" id="storeUl"></ul>
+    </aside>
+    <div class="detail" id="detail"></div>
+  </section>
+  <section class="grid" id="gridView" hidden><div class="gwrap" id="gwrap"></div></section>
+</div>
+<script>
+const DATA={"months":["Jul 25","Aug 25","Sep 25","Oct 25","Nov 25","Dec 25","Jan 26","Feb 26","Mar 26","Apr 26","May 26","Jun 26"],"Jay":{"stores":[{"name":"Little market Mathers","pc":"EC2M 1RP","vsl":[11411.14,7391.5,13503.58,8562.84,9203.2,4547.3,8625.0,5082.85,6454.18,423.75,1173.0,447.95],"total":76826.29,"fo":8},{"name":"Freshco Store -","pc":"RM16 2BD","vsl":[3427.36,6390.35,7245.05,5127.4,4187.4,8761.05,2898.55,3122.05,6594.65,2327.3,0.0,788.2],"total":50869.36,"fo":9},{"name":"Varam Sakthy","pc":"EC3N 1BJ","vsl":[5121.15,4079.9,1915.5,4630.4,3943.9,3370.9,2222.85,2715.95,7331.6,0.0,2720.35,1878.5],"total":39931.0,"fo":9},{"name":"Cheshunt food & wine","pc":"EN8 9AF","vsl":[4079.22,3624.77,3570.47,3340.15,3573.97,3502.0,2069.87,812.8,2096.47,1214.48,367.52,1021.29],"total":29273.01,"fo":8},{"name":"Fleet wine and food Mathers","pc":"EC4M 7RA","vsl":[3612.8,2959.55,5318.04,2270.2,5231.23,3036.85,3421.83,1625.8,0.0,0.0,0.0,0.0],"total":27476.3,"fo":8},{"name":"Best one","pc":"E1W 2RL","vsl":[1416.25,1698.5,2112.25,1663.01,2379.15,1742.2,1195.6,1876.3,2567.5,3422.55,0.0,0.0],"total":20073.31,"fo":10},{"name":"Jasmine News Mathers","pc":"EC1M 6BH","vsl":[4907.21,2241.3,1358.1,1467.8,0.0,1425.92,1350.9,2832.29,0.04,0.0,0.0,0.0],"total":15583.56,"fo":8},{"name":"Manford News Mathers","pc":"IG7 4DN","vsl":[1303.44,1613.79,1109.81,1658.0,2177.83,1104.86,1394.81,1045.61,1161.03,1077.38,765.05,332.34],"total":14743.95,"fo":9},{"name":"Dagenham food and wine Mathers","pc":"RM8 2UA","vsl":[1697.4,1436.05,9756.0,276.65,74.15,752.25,404.2,146.75,0.0,0.0,0.0,0.0],"total":14543.45,"fo":8},{"name":"Candyland","pc":"SW17 0RG","vsl":[0.0,1105.2,1171.42,900.5,1748.16,823.5,1584.8,1417.43,2542.72,1096.61,634.28,685.86],"total":13710.48,"fo":10},{"name":"Repair Hub Mathers","pc":"NR21 9AP","vsl":[930.6,1072.65,1778.55,1760.3,773.45,1529.25,1332.0,241.9,804.5,1136.45,0.0,0.0],"total":11359.65,"fo":8},{"name":"Mike\u2019s Food and Wine LTD T/A Mike\u2019s News","pc":"SW8 1XW","vsl":[972.0,835.63,1005.06,0.0,1010.02,1314.9,1073.88,252.83,2497.89,0.0,0.0,0.0],"total":8962.21,"fo":9},{"name":"Cafe espresso Manager","pc":"EC3M 1HS","vsl":[1100.25,1401.3,456.0,842.9,499.35,643.3,617.5,0.0,0.0,115.0,0.0,0.0],"total":5675.6,"fo":8},{"name":"Capel News and mini market Manager","pc":"RH5 5EN","vsl":[932.0,574.25,497.78,790.1,492.2,616.95,414.35,414.5,406.8,174.6,167.6,0.0],"total":5481.13,"fo":8},{"name":"S N S Local Mathers","pc":"E11 1JA","vsl":[531.3,378.65,741.1,688.15,785.65,469.3,410.15,634.75,663.55,0.0,0.0,0.0],"total":5302.6,"fo":9},{"name":"Repair hub Manager","pc":"CT1 2SA","vsl":[0.0,978.76,549.2,706.4,431.4,0.0,690.0,649.1,467.2,576.5,0.0,0.0],"total":5048.56,"fo":10},{"name":"Gaurav Chopra","pc":"TW2 5SQ","vsl":[0.0,0.0,0.0,0.0,492.95,1361.75,1034.0,373.15,890.35,0.0,117.5,0.0],"total":4269.7,"fo":9},{"name":"Laxmi News Mathers","pc":"E3 5LX","vsl":[0.0,199.8,842.1,331.05,357.8,190.8,417.35,488.85,756.55,582.9,0.0,0.0],"total":4167.2,"fo":10},{"name":"Millenium food and wine Mathers","pc":"E15 1NS","vsl":[1360.5,0.0,0.0,0.0,161.5,103.5,350.5,549.9,832.6,260.0,303.08,0.0],"total":3921.58,"fo":11},{"name":"London road local","pc":"RM7 9DJ","vsl":[646.25,475.85,417.5,178.35,609.1,376.95,274.4,420.35,229.65,0.0,0.0,0.0],"total":3628.4,"fo":8},{"name":"Redbridge Superstore Ltd Mathers","pc":"IG4 5BQ","vsl":[389.5,0.0,0.0,0.0,0.0,153.25,144.0,680.2,1145.25,0.0,0.0,0.0],"total":2512.2,"fo":9},{"name":"Syon Food & Wine","pc":"TW7 6RF","vsl":[162.6,107.0,112.6,0.0,19.0,81.4,0.0,155.9,179.8,0.0,50.7,0.0],"total":869.0,"fo":9}],"monthly":[44000.97,38564.8,53460.11,35194.2,38151.41,35908.18,31926.54,25539.26,37622.33,12407.52,6299.08,5154.14],"total":364228.54,"n":22},"Lisa":{"stores":[{"name":"Premier","pc":"BN12 6BS","vsl":[0.0,1814.36,4213.12,4959.59,6523.63,5375.4,5575.46,4745.36,8361.71,9236.18,1464.46,0.0],"total":52269.27,"fo":10},{"name":"Premier","pc":"DA2 7JY","vsl":[0.0,1911.78,2642.65,5400.64,7624.1,3549.65,8265.41,2601.75,5993.09,7708.14,484.64,0.0],"total":46181.85,"fo":10},{"name":"Oval Newsagents","pc":"DA15 9ER","vsl":[0.0,0.0,0.0,5229.97,4812.47,3500.43,5217.04,2197.8,2337.45,4080.2,329.19,0.0],"total":27704.55,"fo":10},{"name":"Bathu Superstore Ltd Mathers","pc":"SE13 7QS","vsl":[2524.76,2177.33,351.24,3699.08,3527.98,4590.01,1295.81,0.0,2858.2,724.88,920.68,1488.4],"total":24158.37,"fo":9},{"name":"Premier","pc":"TN13 2UE","vsl":[0.0,0.0,2095.61,867.7,3895.75,1313.85,3287.43,1639.0,2647.4,5907.57,649.75,0.0],"total":22304.06,"fo":10},{"name":"RCI trading Ltd","pc":"BR1 1LF","vsl":[90.75,2173.7,1527.5,4573.75,3697.15,2287.5,1866.69,1821.01,1815.25,508.2,682.8,949.87],"total":21994.17,"fo":9},{"name":"Premier","pc":"SE8 5JR","vsl":[0.0,0.0,0.0,0.0,977.55,0.0,5808.89,654.9,5678.72,5190.68,0.0,0.0],"total":18310.74,"fo":10},{"name":"Sunny mini market","pc":"DA11 0PN","vsl":[0.0,0.0,2449.55,965.55,0.0,1289.0,1422.45,2586.7,2454.3,549.4,0.0,0.0],"total":11716.95,"fo":9},{"name":"Costcutter","pc":"SE9 4EA","vsl":[0.0,0.0,0.0,841.5,640.6,366.6,1388.3,782.4,537.9,0.0,105.46,0.0],"total":4662.76,"fo":9},{"name":"Pages News","pc":"TN1 2RF","vsl":[0.0,0.0,0.0,0.0,373.5,614.1,440.1,806.3,0.0,0.0,0.0,332.5],"total":2566.5,"fo":8},{"name":"Trokes News","pc":"DA11 7PW","vsl":[133.97,353.7,25.0,105.0,0.0,0.0,516.8,499.9,0.0,0.0,0.0,0.0],"total":1634.37,"fo":8},{"name":"Smithys bar","pc":"DA11 7NN","vsl":[0.0,22.0,57.0,42.0,168.0,200.25,168.0,372.0,292.0,168.0,126.0,0.0],"total":1615.25,"fo":11}],"monthly":[2749.48,8452.87,13361.67,26684.78,32240.73,23086.79,35252.38,18707.12,32976.02,34073.25,4762.98,2770.77],"total":235118.84,"n":12},"overview":{"avg":[1375.01,1382.87,1965.35,1819.97,2070.36,1735.15,1975.85,1301.36,2076.42,1367.08,325.35,233.09],"monthly":[46750.45,47017.67,66821.78,61878.98,70392.14,58994.97,67178.92,44246.38,70598.35,46480.77,11062.06,7924.91],"n":34,"nJay":22,"nLisa":12,"total":599347.38}}, M=DATA.months;
+const gbp=v=>'£'+Math.round(v).toLocaleString('en-GB');
+const gbpk=v=>Math.abs(v)>=1000?'£'+(v/1000).toFixed(0)+'k':'£'+Math.round(v);
+const gbp2=v=>'£'+Number(v).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+let rep='Overview',view='browser',sortKey='total',selIdx=0,focus='all';
+function line(series,o){
+  const w=o.w,h=o.h,pL=o.pL||46,pR=o.pR||14,pT=o.pT||14,pB=o.pB||24,mini=o.mini;
+  const iw=w-pL-pR,ih=h-pT-pB,mx=Math.max(1, o.max||Math.max(...series));
+  const af=o.axp?gbp:gbpk;
+  const x=i=>pL+i*(iw/11),y=v=>pT+ih-(v/mx)*ih;
+  let g='';
+  if(!mini)[0,.5,1].forEach(t=>{const yy=pT+ih-t*ih;
+    g+=`<line x1="${pL}" y1="${yy.toFixed(1)}" x2="${w-pR}" y2="${yy.toFixed(1)}" stroke="var(--hair2)"/>`;
+    g+=`<text class="axnum" x="${pL-6}" y="${(yy+3).toFixed(1)}" text-anchor="end">${af(mx*t)}</text>`;});
+  const ar=`M${x(0).toFixed(1)},${(pT+ih).toFixed(1)} `+series.map((v,i)=>`L${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')+` L${x(11).toFixed(1)},${(pT+ih).toFixed(1)} Z`;
+  const ln=series.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  g+=`<path d="${ar}" fill="var(--area)"/>`;
+  g+=`<path d="${ln}" fill="none" stroke="var(--line)" stroke-width="${mini?1.3:2}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(!mini){
+    series.forEach((v,i)=>g+=`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.3" fill="var(--panel)" stroke="var(--line)" stroke-width="1.4"/>`);
+    M.forEach((m,i)=>g+=`<text class="axlbl" x="${x(i).toFixed(1)}" y="${h-8}" text-anchor="middle">${m.split(' ')[0]}</text>`);
+  }
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="display:block" role="img">${g}</svg>`;
+}
+function renderKPIs(){
+  const d=DATA[rep],mo=d.monthly;const peak=Math.max(...mo),pi=mo.indexOf(peak);
+  const cards=[['Customers',d.n.toString(),'shown below'],
+    ['Total sales (12mo)',gbp(d.total),'Jul 2025 – Jun 2026'],
+    ['Peak month',gbpk(peak),M[pi]]];
+  document.getElementById('kpis').innerHTML=cards.map(c=>`<div class="kpi"><div class="k-lbl">${c[0]}</div><div class="k-val">${c[1]}</div><div class="k-sub">${c[2]}</div></div>`).join('');
+}
+function renderRep(){const d=DATA[rep];
+  document.getElementById('ovMeta').textContent=gbp(d.monthly[0])+' → '+gbp(d.monthly[11]);
+  document.getElementById('repchart').innerHTML=line(d.monthly,{w:1180,h:230,pL:52});
+}
+function curList(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  let arr=DATA[rep].stores.map((s,i)=>({s,i}));
+  if(focus!=='all')arr=arr.filter(o=> focus==='window' ? o.s.fo>=8 : o.s.fo===+focus);
+  if(q)arr=arr.filter(o=>(o.s.name+' '+o.s.pc).toLowerCase().includes(q));
+  const cmp={total:(a,b)=>b.s.total-a.s.total,name:(a,b)=>a.s.name.localeCompare(b.s.name)}[sortKey];
+  arr.sort(cmp);return arr;
+}
+function renderFocus(){
+  const st=DATA[rep].stores;
+  const c=f=> f==='window' ? st.filter(s=>s.fo>=8).length : st.filter(s=>s.fo===+f).length;
+  const lab={all:'All '+st.length, window:'Mar–Jun '+c('window'), '8':'Mar '+c('8'), '9':'Apr '+c('9'), '10':'May '+c('10'), '11':'Jun '+c('11')};
+  document.querySelectorAll('#focusrow button').forEach(b=>{
+    b.textContent=lab[b.dataset.fo];
+    if(b.dataset.fo!=='all') b.hidden=(c(b.dataset.fo)===0);
+  });
+}
+function renderList(){
+  const arr=curList();
+  document.getElementById('storeUl').innerHTML=arr.map(o=>{const s=o.s;
+    const fot=` · <span class="fotag">fell away ${M[s.fo].split(' ')[0]}</span>`;
+    return `<li class="row ${o.i===selIdx?'on':''}" data-i="${o.i}">
+      <div><div class="nm">${esc(s.name)}</div><div class="meta">${s.pc}${fot}</div>
+        <div class="spk">${line(s.vsl,{w:150,h:20,mini:true,pL:2,pR:2,pT:3,pB:3})}</div></div>
+      <div class="rt"><div class="tot">${gbp(s.total)}</div></div></li>`;}).join('');
+  if(!arr.some(o=>o.i===selIdx)&&arr.length)selIdx=arr[0].i;
+}
+function renderDetail(){
+  const s=DATA[rep].stores[selIdx];if(!s){document.getElementById('detail').innerHTML='';return;}
+  const peak=Math.max(...s.vsl),pi=s.vsl.indexOf(peak);const avg=s.total/12;
+  const rows=s.vsl.map((v,i)=>`<tr><td>${M[i]}</td><td class="${v===0?'z':''}">${v===0?'—':gbp2(v)}</td></tr>`).join('');
+  document.getElementById('detail').innerHTML=`
+    <div><h2>${esc(s.name)}</h2><div class="d-pc">${s.pc}</div><div class="d-pc" style="color:#B23A2E;font-weight:600">Sales fell away from ${M[s.fo]}</div></div>
+    <div class="stats">
+      <div class="stat"><div class="s-l">Total (12mo)</div><div class="s-v">${gbp(s.total)}</div></div>
+      <div class="stat"><div class="s-l">Highest month</div><div class="s-v">${gbpk(peak)} · ${M[pi].split(' ')[0]}</div></div>
+      <div class="stat"><div class="s-l">Average / month</div><div class="s-v">${gbp(avg)}</div></div>
+    </div>
+    <div style="padding:6px 0 2px">${line(s.vsl,{w:760,h:250,pL:56})}</div>
+    <table class="mt"><thead><tr><th>Month</th><th>Net sales</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function renderGrid(){
+  const arr=curList();
+  document.getElementById('gwrap').innerHTML=arr.map(o=>{const s=o.s;
+    return `<div class="cell" data-i="${o.i}"><div class="c-nm">${esc(s.name)}</div>
+      <div class="c-mt"><span>${s.pc} <span class="fotag">↓${M[s.fo].split(' ')[0]}</span></span><span>${gbp(s.total)}</span></div>
+      <div style="margin-top:5px">${line(s.vsl,{w:214,h:76,mini:true,pL:6,pR:6,pT:6,pB:6})}</div></div>`;}).join('');
+}
+function renderAll(){renderKPIs();renderFocus();renderRep();if(view==='browser'){renderList();renderDetail();}else renderGrid();}
+function renderOverview(){
+  const o=DATA.overview;
+  const base=o.avg.slice(0,8).reduce((a,b)=>a+b,0)/8;
+  const drop=Math.round(100*(1-o.avg[11]/base));
+  const jAvg=DATA.Jay.monthly.map(v=>v/DATA.Jay.n);
+  const lAvg=DATA.Lisa.monthly.map(v=>v/DATA.Lisa.n);
+  const rmax=Math.max(...jAvg,...lAvg);
+  document.getElementById('overviewView').innerHTML=`
+    <section class="kpis">
+      <div class="kpi"><div class="k-lbl">Declining stores</div><div class="k-val">${o.n}</div><div class="k-sub">${o.nJay} Jay Briah · ${o.nLisa} Lisa O'Brien</div></div>
+      <div class="kpi"><div class="k-lbl">Combined sales (12mo)</div><div class="k-val">${gbp(o.total)}</div><div class="k-sub">Jul 2025 – Jun 2026</div></div>
+      <div class="kpi"><div class="k-lbl">Avg per store: normal → June</div><div class="k-val">${gbp(base)} → ${gbp(o.avg[11])}</div><div class="k-sub" style="color:#B23A2E;font-weight:600">down ${drop}% vs Jul–Feb norm</div></div>
+    </section>
+    <div class="panel">
+      <div class="panel-h"><span class="t">Average net sales per store — both reps combined</span><span class="m">${o.n} declining stores</span></div>
+      <div class="chartpad">${line(o.avg,{w:1180,h:300,pL:58,axp:true})}</div>
+    </div>
+    <div class="ovpair">
+      <div class="panel"><div class="panel-h"><span class="t">Jay Briah — average per store</span><span class="m">${DATA.Jay.n} declining stores</span></div><div class="chartpad">${line(jAvg,{w:560,h:230,pL:56,max:rmax,axp:true})}</div></div>
+      <div class="panel"><div class="panel-h"><span class="t">Lisa O'Brien — average per store</span><span class="m">${DATA.Lisa.n} declining stores</span></div><div class="chartpad">${line(lAvg,{w:560,h:230,pL:56,max:rmax,axp:true})}</div></div>
+    </div>`;
+}
+function setTab(){
+  const ov = rep==='Overview';
+  document.getElementById('overviewView').hidden=!ov;
+  document.getElementById('kpis').hidden=ov;
+  document.getElementById('repTrend').hidden=ov;
+  document.getElementById('focusbarSec').hidden=ov;
+  document.getElementById('vtoggle').style.display=ov?'none':'';
+  if(ov){ document.getElementById('browserView').hidden=true; document.getElementById('gridView').hidden=true; renderOverview(); }
+  else { document.getElementById('browserView').hidden=(view!=='browser'); document.getElementById('gridView').hidden=(view!=='grid'); renderAll(); }
+}
+function esc(x){return String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+document.querySelectorAll('nav.tabs .rep').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav.tabs .rep').forEach(x=>x.classList.remove('on'));b.classList.add('on');rep=b.dataset.rep;selIdx=0;focus='all';document.querySelectorAll('#focusrow button').forEach(x=>x.classList.toggle('on',x.dataset.fo==='all'));document.getElementById('search').value='';setTab();});
+document.querySelectorAll('.vtoggle button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vtoggle button').forEach(x=>x.classList.remove('on'));b.classList.add('on');view=b.dataset.view;document.getElementById('browserView').hidden=view!=='browser';document.getElementById('gridView').hidden=view!=='grid';renderAll();});
+document.querySelectorAll('#sortrow button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sortrow button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sortKey=b.dataset.sort;renderList();renderDetail();});
+document.getElementById('focusrow').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#focusrow button').forEach(x=>x.classList.remove('on'));b.classList.add('on');focus=b.dataset.fo;selIdx=-1;renderList();renderDetail();if(view==='grid')renderGrid();};
+document.getElementById('search').oninput=()=>{renderList();renderDetail();if(view==='grid')renderGrid();};
+document.getElementById('storeUl').onclick=e=>{const li=e.target.closest('.row');if(!li)return;selIdx=+li.dataset.i;renderList();renderDetail();};
+document.getElementById('gwrap').onclick=e=>{const c=e.target.closest('.cell');if(!c)return;selIdx=+c.dataset.i;document.querySelector('.vtoggle button[data-view="browser"]').click();};
+setTab();
+</script>
+</body>
+</html>
